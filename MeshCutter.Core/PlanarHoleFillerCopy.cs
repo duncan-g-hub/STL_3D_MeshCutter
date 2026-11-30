@@ -121,7 +121,6 @@ public class PlanarHoleFillerCopy
 
             // retour en 3D
             MeshTransforms.PerVertexTransform(fillMesh, (v) => to3D(v.xy / scale + shiftOrigin));
-
             // recollement : sommets du remplissage <-> sommets de la pièce
             var mergeMap = new IndexMap(true);
             for (int pi = 0; pi < polys.Count; ++pi) {
