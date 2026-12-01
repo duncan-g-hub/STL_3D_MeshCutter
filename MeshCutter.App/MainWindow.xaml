@@ -14,7 +14,7 @@
         <Window.Resources>
             <DataTemplate DataType="{x:Type vm:FileViewModel}">
                 <DockPanel> 
-                    <Button DockPanel.Dock="Left" Content="Open File" Command="{Binding OpenFileCommand}" Margin="5" Height="25" Width="60"/>
+                    <Button Content="Open File" Command="{Binding OpenFileCommand}" Margin="5" Height="25" Width="60"/>
                     <TextBlock Text="{Binding FileErrorMessage}" TextWrapping="Wrap" Margin="5"/>
                 </DockPanel>
             </DataTemplate>
@@ -22,11 +22,11 @@
             <DataTemplate DataType="{x:Type vm:PieceViewModel}">
                 <StackPanel>
                     <DockPanel> 
-                        <Button DockPanel.Dock="Left" Content="Save File" Command="{Binding SaveFileCommand}" Margin="5" Height="25" Width="60"/>
+                        <Button Content="Save File" Command="{Binding SaveFileCommand}" Margin="5" Height="25" Width="60"/>
                         <TextBlock Text="{Binding SaveErrorMessage}" TextWrapping="Wrap" Margin="5"/>
                     </DockPanel>
                     <DockPanel> 
-                        <Button DockPanel.Dock="Left" Content="Export History" Command="{Binding ExportHistoryCommand}" Margin="5" Height="25" Width="90"/>
+                        <Button Content="Export History" Command="{Binding ExportHistoryCommand}" Margin="5" Height="25" Width="90"/>
                         <TextBlock Text="{Binding ExportErrorMessage}" TextWrapping="Wrap" Margin="5"/>
                     </DockPanel>
                 </StackPanel>
