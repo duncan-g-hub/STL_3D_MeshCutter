@@ -4,6 +4,19 @@ using g3;
 
 namespace MeshCutter.Core;
 
+// Adapté de PlanarHoleFiller, de la bibliothèque geometry3Sharp
+// (https://github.com/gradientspace/geometry3Sharp, par Ryan Schmidt / gradientspace),
+// distribuée sous licence Boost Software License 1.0 (https://www.boost.org/LICENSE_1_0.txt).
+// Le texte de la licence est dans le fichier LICENSE du dépôt d'origine.
+//
+// Modifications par rapport à l'original :
+// - l'insertion d'un contour est essayée avec plusieurs points de départ (elle échoue parfois
+//   selon le sommet par lequel on commence) ;
+// - les sommets en trop alignés sur un segment du contour sont recollés en coupant l'arête
+//   correspondante de la pièce ;
+// - suppression des options et du code inutilisés (maillage quadrillé, messages de diagnostic...).
+
+
 /// <summary>
 /// Remplit le trou plan laissé par une coupe (copie adaptée de g3.PlanarHoleFiller).
 ///
