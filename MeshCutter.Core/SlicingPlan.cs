@@ -1,50 +1,45 @@
 using g3;
 
-
 namespace MeshCutter.Core;
 
-public static class SlicingPlan
+public class SlicingPlan
 {
-    public static (Vector3d planCenter, Vector3d normal, Vector3d lengthDirection, double length, double width) 
-    CreateSlicingPlan(DMesh3 mesh, Axis slicerAxis, double slicerPosition, double margin)
+    public Vector3d Center { get; }
+    public Vector3d Normal { get; }
+    public Vector3d LengthDirection { get; }
+    public double Length { get; }
+    public double Width { get; }
+
+    public SlicingPlan(DMesh3 mesh, Axis slicerAxis, double slicerPosition, double margin = 0.1)
     {
         var bounds = mesh.GetBounds();
-        var planCenter = new Vector3d (0, 0, 0);
-        var normal = new Vector3d (0, 0, 0);
-        var lengthDirection = new Vector3d (0, 0, 0);
-        double length = 0;
-        double width = 0;
+        double factor = 1 + 2 * margin;
 
-        if (slicerAxis == Axis.X)
+        switch (slicerAxis)
         {
-            planCenter.x = slicerPosition;
-            planCenter.y = bounds.Center.y;
-            planCenter.z = bounds.Center.z;
-            normal.x = 1;
-            lengthDirection.y = 1;
-            length = bounds.Height * (1 + 2 * margin);
-            width = bounds.Depth * (1 + 2 * margin);
+            case Axis.X:
+                Center = new Vector3d(slicerPosition, bounds.Center.y, bounds.Center.z);
+                Normal = new Vector3d(1, 0, 0);
+                LengthDirection = new Vector3d(0, 1, 0);
+                Length = bounds.Height * factor;
+                Width = bounds.Depth * factor;
+                break;
+            case Axis.Y:
+                Center = new Vector3d(bounds.Center.x, slicerPosition, bounds.Center.z);
+                Normal = new Vector3d(0, 1, 0);
+                LengthDirection = new Vector3d(0, 0, 1);
+                Length = bounds.Depth * factor;
+                Width = bounds.Width * factor;
+                break;
+            case Axis.Z:
+                Center = new Vector3d(bounds.Center.x, bounds.Center.y, slicerPosition);
+                Normal = new Vector3d(0, 0, 1);
+                LengthDirection = new Vector3d(1, 0, 0);
+                Length = bounds.Width * factor;
+                Width = bounds.Height * factor;
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(slicerAxis));
         }
-        else if (slicerAxis == Axis.Y)
-        {
-            planCenter.x = bounds.Center.x;
-            planCenter.y = slicerPosition;
-            planCenter.z = bounds.Center.z;
-            normal.y = 1;
-            lengthDirection.z = 1;
-            length = bounds.Depth * (1 + 2 * margin);
-            width = bounds.Width * (1 + 2 * margin);
-        }
-        else if (slicerAxis == Axis.Z)
-        {
-            planCenter.x = bounds.Center.x;
-            planCenter.y = bounds.Center.y;
-            planCenter.z = slicerPosition;
-            normal.z = 1;
-            lengthDirection.x = 1;
-            length = bounds.Width * (1 + 2 * margin);
-            width = bounds.Height * (1 + 2 * margin);
-        }
-        return (planCenter, normal, lengthDirection, length, width);
     }
 }

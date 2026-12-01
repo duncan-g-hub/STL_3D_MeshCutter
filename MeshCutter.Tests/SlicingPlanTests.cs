@@ -35,96 +35,96 @@ public class SlicingPlanTests
     [Fact]
     public void CreateSlicingPlan_OnAxisX_ReturnsTheExpectedCenter()
     {
-        var plan = SlicingPlan.CreateSlicingPlan(LoadL(), Axis.X, 5);
+        var plan = new SlicingPlan(LoadL(), Axis.X, 5);
 
-        AssertVector(5, 0, 20, plan.planCenter);
+        AssertVector(5, 0, 20, plan.Center);
     }
 
     [Fact]
     public void CreateSlicingPlan_OnAxisX_ReturnsTheExpectedDirections()
     {
-        var plan = SlicingPlan.CreateSlicingPlan(LoadL(), Axis.X, 5);
+        var plan = new SlicingPlan(LoadL(), Axis.X, 5);
 
-        AssertVector(1, 0, 0, plan.normal);
-        AssertVector(0, 1, 0, plan.lengthDirection);
+        AssertVector(1, 0, 0, plan.Normal);
+        AssertVector(0, 1, 0, plan.LengthDirection);
     }
 
     [Fact]
     public void CreateSlicingPlan_OnAxisX_ReturnsTheExpectedSize()
     {
-        var plan = SlicingPlan.CreateSlicingPlan(LoadL(), Axis.X, 5);
+        var plan = new SlicingPlan(LoadL(), Axis.X, 5);
 
-        Assert.Equal(144, plan.length, Tolerance);   
-        Assert.Equal(48, plan.width, Tolerance);     
+        Assert.Equal(144, plan.Length, Tolerance);   
+        Assert.Equal(48, plan.Width, Tolerance);     
     }
 
     [Fact]
     public void CreateSlicingPlan_OnAxisY_ReturnsTheExpectedCenter()
     {
-        var plan = SlicingPlan.CreateSlicingPlan(LoadL(), Axis.Y, -10);
+        var plan = new SlicingPlan(LoadL(), Axis.Y, -10);
 
-        AssertVector(0, -10, 20, plan.planCenter);
+        AssertVector(0, -10, 20, plan.Center);
     }
 
     [Fact]
     public void CreateSlicingPlan_OnAxisY_ReturnsTheExpectedDirections()
     {
-        var plan = SlicingPlan.CreateSlicingPlan(LoadL(), Axis.Y, -10);
+        var plan = new SlicingPlan(LoadL(), Axis.Y, -10);
 
-        AssertVector(0, 1, 0, plan.normal);
-        AssertVector(0, 0, 1, plan.lengthDirection);
+        AssertVector(0, 1, 0, plan.Normal);
+        AssertVector(0, 0, 1, plan.LengthDirection);
     }
 
     [Fact]
     public void CreateSlicingPlan_OnAxisY_ReturnsTheExpectedSize()
     {
-        var plan = SlicingPlan.CreateSlicingPlan(LoadL(), Axis.Y, -10);
+        var plan = new SlicingPlan(LoadL(), Axis.Y, -10);
 
-        Assert.Equal(48, plan.length, Tolerance);    
-        Assert.Equal(78, plan.width, Tolerance);   
+        Assert.Equal(48, plan.Length, Tolerance);    
+        Assert.Equal(78, plan.Width, Tolerance);   
     }
 
     [Fact]
     public void CreateSlicingPlan_OnAxisZ_ReturnsTheExpectedCenter()
     {
-        var plan = SlicingPlan.CreateSlicingPlan(LoadL(), Axis.Z, 10);
+        var plan = new SlicingPlan(LoadL(), Axis.Z, 10);
 
-        AssertVector(0, 0, 10, plan.planCenter);
+        AssertVector(0, 0, 10, plan.Center);
     }
 
     [Fact]
     public void CreateSlicingPlan_OnAxisZ_ReturnsTheExpectedDirections()
     {
-        var plan = SlicingPlan.CreateSlicingPlan(LoadL(), Axis.Z, 10);
+        var plan = new SlicingPlan(LoadL(), Axis.Z, 10);
 
-        AssertVector(0, 0, 1, plan.normal);
-        AssertVector(1, 0, 0, plan.lengthDirection);
+        AssertVector(0, 0, 1, plan.Normal);
+        AssertVector(1, 0, 0, plan.LengthDirection);
     }
 
     [Fact]
     public void CreateSlicingPlan_OnAxisZ_ReturnsTheExpectedSize()
     {
-        var plan = SlicingPlan.CreateSlicingPlan(LoadL(), Axis.Z, 10);
+        var plan = new SlicingPlan(LoadL(), Axis.Z, 10);
 
-        Assert.Equal(78, plan.length, Tolerance);    // dimension en X : 65 x 1.2
-        Assert.Equal(144, plan.width, Tolerance);    // dimension en Y : 120 x 1.2
+        Assert.Equal(78, plan.Length, Tolerance);    // dimension en X : 65 x 1.2
+        Assert.Equal(144, plan.Width, Tolerance);    // dimension en Y : 120 x 1.2
     }
 
     [Fact]
     public void CreateSlicingPlan_WithoutMargin_HasTheSizeOfThePiece()
     {
-        var plan = SlicingPlan.CreateSlicingPlan(LoadL(), Axis.Z, 10, 0);
+        var plan = new SlicingPlan(LoadL(), Axis.Z, 10, 0);
 
-        Assert.Equal(65, plan.length, Tolerance);
-        Assert.Equal(120, plan.width, Tolerance);
+        Assert.Equal(65, plan.Length, Tolerance);
+        Assert.Equal(120, plan.Width, Tolerance);
     }
 
     [Fact]
     public void CreateSlicingPlan_WithAMarginOfHalf_AddsHalfOnEachSide()
     {
-        var plan = SlicingPlan.CreateSlicingPlan(LoadL(), Axis.Z, 10, 0.5);
+        var plan = new SlicingPlan(LoadL(), Axis.Z, 10, 0.5);
 
-        Assert.Equal(130, plan.length, Tolerance);   // 65 x (1 + 2 x 0.5)
-        Assert.Equal(240, plan.width, Tolerance);    // 120 x (1 + 2 x 0.5)
+        Assert.Equal(130, plan.Length, Tolerance);   // 65 x (1 + 2 x 0.5)
+        Assert.Equal(240, plan.Width, Tolerance);    // 120 x (1 + 2 x 0.5)
     }
 }
