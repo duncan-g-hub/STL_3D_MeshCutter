@@ -1,5 +1,4 @@
 using g3;
-using gs;
 
 namespace MeshCutter.Core;
 
@@ -29,6 +28,15 @@ public class MeshSlicer
         {   
             throw new InvalidOperationException($"Filling impossible. FailedInsertions: {filler.FailedInsertions} ; OutputHasCracks: {filler.OutputHasCracks}");
         }
+        EnsureClosed(meshCopy);
         return meshCopy;
+    }
+
+    public static void EnsureClosed(DMesh3 mesh)
+    {
+        if (!mesh.IsClosed())
+        {
+            throw new InvalidOperationException("Cutting impossible: one of the resulting pieces is not closed."); 
+        }
     }
 }

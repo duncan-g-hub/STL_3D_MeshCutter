@@ -238,4 +238,33 @@ public class MeshSlicerTests
         Assert.NotNull(volumeInitial);
         Assert.Equal(volumeInitial.Value, volumeBottom.Value + volumeTop.Value, 1e-3);
     }
+
+
+    private static DMesh3 Load(string fileName)
+    {
+        string path = Path.Combine(AppContext.BaseDirectory, "samples", fileName);
+        var (_, mesh) = MeshLoader.GetMeshFromSTLFile(path);
+        Assert.NotNull(mesh);
+        return mesh;
+    }
+
+    [Fact]
+    public void EnsureClosed_WithAClosedMesh_DoesNotThrow()
+    {
+        var mesh = Load("cube 50mm.STL");
+        Assert.True(mesh.IsClosed());   // précondition du test
+
+        var exception = Record.Exception(() => MeshSlicer.EnsureClosed(mesh));
+
+        Assert.Null(exception);
+    }
+
+    [Fact]
+    public void EnsureClosed_WithAnOpenMesh_ThrowsInvalidOperationException()
+    {
+        var mesh = Load("cube 50mm trou.STL");
+        Assert.False(mesh.IsClosed());  // précondition du test
+
+        Assert.Throws<InvalidOperationException>(() => MeshSlicer.EnsureClosed(mesh));
+    }
 }
