@@ -69,12 +69,40 @@ public abstract partial class BaseViewModel : ObservableObject
     [ObservableProperty]
     private string? _rotateErrorMessage;
 
+    [ObservableProperty]
+    private SlicingPlan? _slicerPlan;
+
+
 
     protected BaseViewModel(IPieceWindowService pieceWindowService)
     {
         _pieceWindowService = pieceWindowService;
         GetBoxes();
+        GetSlicingPlan();
     }
+
+    private void GetSlicingPlan()
+    {
+        if (CurrentMesh == null)
+        {
+            SlicerPlan = null;
+            return;
+        }
+        var (origin, normal) = GetOriginAndNormal();
+        var error = SlicerValidator.Validate(origin, normal, CurrentMesh.GetBounds(), Settings.MinThickness, CurrentMesh.IsClosed());
+        if (error != null)
+        {
+            SlicerPlan = null;
+        }
+        else
+        {
+            SlicerPlan = new SlicingPlan(CurrentMesh, SlicerAxis, SlicerPosition, Settings.MarginPlan);
+        }
+    }
+
+    partial void OnSlicerAxisChanged(Axis value) => GetSlicingPlan();
+    partial void OnSlicerPositionChanged(double value) => GetSlicingPlan();
+    partial void OnCurrentMeshChanged(DMesh3? value) => GetSlicingPlan();
 
     private void GetBoxes()
     {
@@ -251,11 +279,11 @@ Nombre de sommets : {m.VertexCount}
 Nombre de triangles : {m.TriangleCount}
 
 Axe X : {RoundedValue(m.SizeX)}mm
-De {RoundedValue(m.MinX)}mm à {RoundedValue(m.MaxX)}mm
+    De {RoundedValue(m.MinX)}mm à {RoundedValue(m.MaxX)}mm
 Axe Y : {RoundedValue(m.SizeY)}mm
-De {RoundedValue(m.MinY)}mm à {RoundedValue(m.MaxY)}mm
+    De {RoundedValue(m.MinY)}mm à {RoundedValue(m.MaxY)}mm
 Axe Z : {RoundedValue(m.SizeZ)}mm
-De {RoundedValue(m.MinZ)}mm à {RoundedValue(m.MaxZ)}mm
+    De {RoundedValue(m.MinZ)}mm à {RoundedValue(m.MaxZ)}mm
 
 Superficie : {RoundedValue(m.Area)}mm²
 Volume : {DisplayVolume(m)}

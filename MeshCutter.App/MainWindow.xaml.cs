@@ -11,6 +11,7 @@ public partial class MainWindow : Window
     private readonly BaseViewModel _viewModel;
     private readonly BoundingBoxWireFrameVisual3D _printVolumeWireframe;
     private readonly BoundingBoxWireFrameVisual3D _utilVolumeWireframe;
+    private RectangleVisual3D? _slicerPlan;
 
     public MainWindow(BaseViewModel viewModel)
     {
@@ -35,6 +36,9 @@ public partial class MainWindow : Window
         Visualizer3D.Children.Remove(MeshVisual);
         Visualizer3D.Children.Add(MeshVisual);
 
+
+
+
         DataContext = _viewModel;
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;   
         UpdateVolumeBox();
@@ -48,6 +52,33 @@ public partial class MainWindow : Window
         _utilVolumeWireframe.BoundingBox  = new Rect3D(_viewModel.UtilBox.Min.x, _viewModel.UtilBox.Min.y, _viewModel.UtilBox.Min.z, _viewModel.UtilBox.Width, _viewModel.UtilBox.Height, _viewModel.UtilBox.Depth);
     }
 
+    private void UpdateSlicerPlan()
+    {
+        if (_slicerPlan != null)
+        {
+            Visualizer3D.Children.Remove(_slicerPlan);
+            _slicerPlan = null;
+        }
+        var plan = _viewModel.SlicerPlan;
+        if (plan != null)
+        {
+            var material = new MaterialGroup();
+            material.Children.Add(new DiffuseMaterial(new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(60, 0, 0, 0))));
+            material.Children.Add(new EmissiveMaterial(new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromArgb(90, 232, 60, 60))));
+            _slicerPlan = new RectangleVisual3D
+            {
+                Origin = new Point3D(plan.Center.x, plan.Center.y, plan.Center.z),
+                Normal = new Vector3D(plan.Normal.x, plan.Normal.y, plan.Normal.z),
+                LengthDirection = new Vector3D(plan.LengthDirection.x, plan.LengthDirection.y, plan.LengthDirection.z),
+                Length = plan.Length,
+                Width = plan.Width,
+                Material = material,
+                BackMaterial = material
+            };
+            Visualizer3D.Children.Add(_slicerPlan);
+        }        
+    }
+
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(_viewModel.Mesh))       
@@ -59,6 +90,10 @@ public partial class MainWindow : Window
             UpdateVolumeBox();
             ZoomToPrintVolume();
         } 
+        if (e.PropertyName == nameof(_viewModel.SlicerPlan))       
+        {
+            UpdateSlicerPlan();
+        }
     }
   
     private void ZoomToPrintVolume()
