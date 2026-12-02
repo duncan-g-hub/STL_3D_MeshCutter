@@ -103,4 +103,21 @@ public class CsvHistoryFormatterTests
         Assert.Single(lines);
         Assert.Equal(Header, lines[0]);
     }
+
+    [Fact]
+    public void Format_NonRoundSizesAndVolumes_AreRoundedToTwoDecimals()
+    {
+        var history = CutOnce("cube", Axis.X, 5.123456);
+        var lines = Lines(CsvHistoryFormatter.Format(history.Pieces));
+
+        var bottom = lines[2].Split(';');
+        Assert.Equal("5.12", bottom[3]);
+        Assert.Equal("50", bottom[4]);
+        Assert.Equal("50", bottom[5]);
+        Assert.Equal("12808.64", bottom[7]);
+
+        var top = lines[3].Split(';');
+        Assert.Equal("44.88", top[3]);
+        Assert.Equal("112191.36", top[7]);
+    }
 }

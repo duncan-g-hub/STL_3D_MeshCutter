@@ -14,7 +14,15 @@ public static class CsvHistoryFormatter
         for (int i = 0; i < pieces.Count; i++)
         {
             var meshInfo = pieces[i].GetInfo();
-            sb.AppendLine($"{pieces[i].Id};{pieces[i].ParentId};{Escape(pieces[i].Name)};{meshInfo.SizeX.ToString(CultureInfo.InvariantCulture)};{meshInfo.SizeY.ToString(CultureInfo.InvariantCulture)};{meshInfo.SizeZ.ToString(CultureInfo.InvariantCulture)};{meshInfo.TriangleCount};{meshInfo.Volume?.ToString(CultureInfo.InvariantCulture)}"); 
+            string sizeX = Math.Round(meshInfo.SizeX, 2).ToString(CultureInfo.InvariantCulture);
+            string sizeY = Math.Round(meshInfo.SizeY, 2).ToString(CultureInfo.InvariantCulture);
+            string sizeZ = Math.Round(meshInfo.SizeZ, 2).ToString(CultureInfo.InvariantCulture);
+            string volume =  "";
+            if (meshInfo.Volume != null)
+            {
+                volume = Math.Round(meshInfo.Volume.Value, 2).ToString(CultureInfo.InvariantCulture);
+            }
+            sb.AppendLine($"{pieces[i].Id};{pieces[i].ParentId};{Escape(pieces[i].Name)};{sizeX};{sizeY};{sizeZ};{meshInfo.TriangleCount};{volume}"); 
         }
         return sb.ToString(); 
     }
