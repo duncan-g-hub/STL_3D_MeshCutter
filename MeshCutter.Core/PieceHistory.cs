@@ -3,7 +3,7 @@ using System.Globalization;
 
 namespace MeshCutter.Core;
 
-public record PieceHistory(string Id, string? ParentId, string Name, Axis? SlicerAxis, double? SlicerPosition, Axis? RotationAxis, double? RotationAngle, DMesh3 Mesh)
+public record PieceHistory(string Id, string? ParentId, string Name, Axis? SlicerAxis, double? SlicerPosition, SliceSide? Side, Axis? RotationAxis, double? RotationAngle, DMesh3 Mesh)
 {
     public  MeshInfo GetInfo() => MeshInfo.GetMeshInfo(Mesh);
 }
@@ -17,24 +17,24 @@ public class History
     public PieceHistory AddRoot(string name, DMesh3 mesh)
     {
         _idCounter++;
-        var p = new PieceHistory("P" + _idCounter, null, name + " origin", null, null, null, null, mesh);
+        var p = new PieceHistory("P" + _idCounter, null, name + " origin", null, null, null, null, null, mesh);
         _piecesHistory.Add(p);
         return p;
     }
 
     public (PieceHistory pBottom, PieceHistory pTop) AddSlice(PieceHistory parent, Axis slicerAxis, double slicerPosition, DMesh3 meshBottom, DMesh3 meshTop)
     {        
-        var pBottom = AddPiece(parent, slicerAxis, slicerPosition, meshBottom, "bottom");
-        var pTop = AddPiece(parent, slicerAxis, slicerPosition, meshTop, "top");
+        var pBottom = AddPiece(parent, slicerAxis, slicerPosition, meshBottom, SliceSide.Bottom);
+        var pTop = AddPiece(parent, slicerAxis, slicerPosition, meshTop, SliceSide.Top);
         return (pBottom, pTop);
     }
 
-    private PieceHistory AddPiece(PieceHistory parent, Axis slicerAxis, double slicerPosition, DMesh3 mesh, string side)
+    private PieceHistory AddPiece(PieceHistory parent, Axis slicerAxis, double slicerPosition, DMesh3 mesh, SliceSide side)
     {
         _idCounter++;
         string pId = "P" + _idCounter;
-        string pName = $"{parent.Name} > slice {slicerAxis} {slicerPosition.ToString(CultureInfo.InvariantCulture)} {side}";
-        var p = new PieceHistory(pId, parent.Id, pName, slicerAxis, slicerPosition, null, null, mesh);
+        string pName = $"{parent.Name} > slice {slicerAxis} {slicerPosition.ToString(CultureInfo.InvariantCulture)} {side.ToString().ToLowerInvariant()}";
+        var p = new PieceHistory(pId, parent.Id, pName, slicerAxis, slicerPosition, side, null, null, mesh);
         _piecesHistory.Add(p);
         return p;
     }
@@ -44,7 +44,7 @@ public class History
         _idCounter++;
         string pId = "P" + _idCounter;
         string pName = $"{parent.Name} > rotate {rotationAxis} {rotationAngle.ToString(CultureInfo.InvariantCulture)}";
-        var p = new PieceHistory(pId, parent.Id, pName, null, null, rotationAxis, rotationAngle, meshRotate);
+        var p = new PieceHistory(pId, parent.Id, pName, null, null, null, rotationAxis, rotationAngle, meshRotate);
         _piecesHistory.Add(p);
         return p;
     }

@@ -72,6 +72,8 @@ public abstract partial class BaseViewModel : ObservableObject
     [ObservableProperty]
     private SlicingPlan? _slicerPlan;
 
+    [ObservableProperty]
+    private string _windowTitle = "MeshCutter";
 
 
     protected BaseViewModel(IPieceWindowService pieceWindowService)
@@ -79,6 +81,23 @@ public abstract partial class BaseViewModel : ObservableObject
         _pieceWindowService = pieceWindowService;
         GetBoxes();
         GetSlicingPlan();
+    }
+
+    partial void OnCurrentPieceHistoryChanged(PieceHistory? value)
+    {
+        UpdateWindowTitle();
+    }
+    
+    private void UpdateWindowTitle()
+    {
+        var piece = CurrentPieceHistory;
+
+        if (piece == null)
+            WindowTitle = "MeshCutter";
+        else if (piece.ParentId == null)
+            WindowTitle = $"MeshCutter - {piece.Id}";
+        else
+            WindowTitle = $"MeshCutter - {piece.Id} : {piece.Side} Slice of {piece.ParentId}";
     }
 
     private void GetSlicingPlan()
