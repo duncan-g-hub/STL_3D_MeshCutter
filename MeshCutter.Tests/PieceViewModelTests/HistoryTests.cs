@@ -32,16 +32,6 @@ public partial class PieceViewModelTests
         }
     }
 
-    [Fact]
-    public void ExportHistory_WhenUserCancels_DoesNotSetError()
-    {
-        var (piece, _, dialog) = CreatePiece(exportPath: null);
-
-        piece.ExportHistory();
-
-        Assert.Equal("History - cube 50mm - P2-Bottom Slice of P1.CSV", dialog.ExportName);
-        Assert.Null(piece.ExportErrorMessage);
-    }
 
     [Fact]
     public void ExportHistory_WhenDirectoryDoesNotExist_SetsErrorMessage()

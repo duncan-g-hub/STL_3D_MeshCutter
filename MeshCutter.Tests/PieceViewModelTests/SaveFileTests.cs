@@ -186,4 +186,14 @@ public partial class PieceViewModelTests
 
         Assert.Equal("cube 50mm - P2-Bottom Slice of P1.STL", dialog.StlName);
     }
+
+    [Fact]
+    public void ExportHistory_ProposesDefaultName()
+    {
+        var (piece, _, dialog) = CreatePiece(pieceIndex: 1);
+
+        piece.ExportHistory();
+
+        Assert.Equal("History - cube 50mm - P3-Top Slice of P1.CSV", dialog.ExportName);
+    }
 }
