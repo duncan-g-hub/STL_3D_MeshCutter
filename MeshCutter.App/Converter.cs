@@ -1,37 +1,36 @@
 using g3;
-using System.Windows.Media.Media3D;
 using System.Windows.Media;
+using System.Windows.Media.Media3D;
 
 namespace MeshCutter.App;
 
-class Converter
+public static class Converter
 {
     public static MeshGeometry3D MeshConverter(DMesh3 mesh)
     {
-        // gestion sommets
-        IList<Point3D> positions = new List<Point3D>();
-        IDictionary<int,int> indexMap = new Dictionary<int,int>();
+        var positions = new Point3DCollection();
+        var normals = new Vector3DCollection();
+        var triangleIndices = new Int32Collection();
 
-        foreach (int i in mesh.VertexIndices())
-        {
-            indexMap.Add(i, positions.Count);
-            var v = mesh.GetVertex(i);
-            positions.Add(new Point3D(v.x, v.y, v.z));
-        }
-
-        // gestion triangles 
-        IList<int> triangleIndices = new List<int>();
         foreach (int i in mesh.TriangleIndices())
-        {            
-            var t = mesh.GetTriangle(i);
-            triangleIndices.Add(indexMap[t.a]); triangleIndices.Add(indexMap[t.b]); triangleIndices.Add(indexMap[t.c]);
+        {
+            var normal = mesh.GetTriNormal(i);
+            var triangle = mesh.GetTriangle(i);
+
+            for (int k = 0; k < 3; k++)
+            {
+                var v = mesh.GetVertex(triangle[k]);
+                triangleIndices.Add(positions.Count);
+                positions.Add(new Point3D(v.x, v.y, v.z));
+                normals.Add(new Vector3D(normal.x, normal.y, normal.z));
+            }
         }
 
-        // nouveau mesh convertit
-        var convertedPositions = new Point3DCollection(positions);
-        var convertedTriangles = new Int32Collection(triangleIndices);
-        var convertedMesh = new MeshGeometry3D{Positions=convertedPositions, TriangleIndices=convertedTriangles};
-        
-        return convertedMesh;
+        return new MeshGeometry3D
+        {
+            Positions = positions,
+            Normals = normals,
+            TriangleIndices = triangleIndices
+        };
     }
 }

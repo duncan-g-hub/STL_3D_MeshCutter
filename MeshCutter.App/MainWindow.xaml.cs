@@ -36,14 +36,12 @@ public partial class MainWindow : Window
         Visualizer3D.Children.Remove(MeshVisual);
         Visualizer3D.Children.Add(MeshVisual);
 
-
-
-
         DataContext = _viewModel;
         _viewModel.PropertyChanged += OnViewModelPropertyChanged;   
         UpdateVolumeBox();
         CameraOnFront();
         ZoomToPrintVolume();
+        UpdateSlicerPlan();
     }  
 
     private void UpdateVolumeBox()
