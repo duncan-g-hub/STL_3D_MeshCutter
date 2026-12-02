@@ -226,4 +226,18 @@ public class PieceHistoryTests
         Assert.Equal("cube origin > rotate Y 12.5", pRotated.Name);
     }
 
+    [Fact]
+    public void History_WhenAddSlice_KeepsTheFileNameOnEveryPiece()
+    {
+        var (mesh, meshBottom, meshTop) = CutCube();
+        var history = new History();
+        var root = history.AddRoot("cube", mesh);
+
+        var (pBottom, pTop) = history.AddSlice(root, Axis.Z, 25, meshBottom, meshTop);
+
+        Assert.Equal("cube", root.FileName);
+        Assert.Equal("cube", pBottom.FileName);
+        Assert.Equal("cube", pTop.FileName);
+    }
+
 }

@@ -1,3 +1,4 @@
+
 namespace MeshCutter.Tests;
 
 public partial class FileViewModelTests
@@ -15,7 +16,7 @@ public partial class FileViewModelTests
     {
         var (viewModel, _) = OpenL();
 
-        Assert.Equal("MeshCutter - P1", viewModel.WindowTitle);
+        Assert.Equal("MeshCutter - L 65x120x40 - P1", viewModel.WindowTitle);
     }
 
     [Fact]
@@ -34,6 +35,6 @@ public partial class FileViewModelTests
 
         viewModel.CutMesh();
 
-        Assert.Equal("MeshCutter - P1", viewModel.WindowTitle);
+        Assert.Equal("MeshCutter - L 65x120x40 - P1", viewModel.WindowTitle);
     }
 }

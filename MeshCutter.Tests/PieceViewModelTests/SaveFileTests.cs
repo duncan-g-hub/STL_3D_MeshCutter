@@ -184,6 +184,6 @@ public partial class PieceViewModelTests
 
         piece.SaveFile();
 
-        Assert.Equal("New Model.STL", dialog.StlName);
+        Assert.Equal("cube 50mm - P2-Bottom Slice of P1.STL", dialog.StlName);
     }
 }

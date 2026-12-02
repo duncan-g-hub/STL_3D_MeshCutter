@@ -95,9 +95,9 @@ public abstract partial class BaseViewModel : ObservableObject
         if (piece == null)
             WindowTitle = "MeshCutter";
         else if (piece.ParentId == null)
-            WindowTitle = $"MeshCutter - {piece.Id}";
+            WindowTitle = $"MeshCutter - {piece.FileName} - {piece.Id}";
         else
-            WindowTitle = $"MeshCutter - {piece.Id} : {piece.Side} Slice of {piece.ParentId}";
+            WindowTitle = $"MeshCutter - {piece.FileName} - {piece.Id} : {piece.Side} Slice of {piece.ParentId}";
     }
 
     private void GetSlicingPlan()

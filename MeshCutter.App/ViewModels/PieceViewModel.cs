@@ -39,7 +39,7 @@ public partial class PieceViewModel : BaseViewModel
     {
         if (CurrentMesh != null)
         {
-            string stlName = "New Model.STL";
+            string stlName = $"{WindowTitle.Replace("MeshCutter - ", "").Replace(" : ", "-")}.STL";
             var fileName = _fileDialogService.GetSavePath(stlName);
             if (fileName != null)
             {
@@ -66,7 +66,7 @@ public partial class PieceViewModel : BaseViewModel
     {
         if (SharedHistory != null)
         {
-            string exportName = "New Export.CSV";
+            string exportName = $"{WindowTitle.Replace("MeshCutter - ", "History - ").Replace(" : ", "-")}.CSV";
             var fileName = _fileDialogService.GetExportPath(exportName);
             if (fileName != null)
             {

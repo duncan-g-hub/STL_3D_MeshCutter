@@ -10,7 +10,7 @@ public partial class PieceViewModelTests
     {
         var (piece, _, _) = CreatePiece(pieceIndex: 0);
 
-        Assert.Equal("MeshCutter - P2 : Bottom Slice of P1", piece.WindowTitle);
+        Assert.Equal("MeshCutter - cube 50mm - P2 : Bottom Slice of P1", piece.WindowTitle);
     }
 
     [Fact]
@@ -18,7 +18,7 @@ public partial class PieceViewModelTests
     {
         var (piece, _, _) = CreatePiece(pieceIndex: 1);
 
-        Assert.Equal("MeshCutter - P3 : Top Slice of P1", piece.WindowTitle);
+        Assert.Equal("MeshCutter - cube 50mm - P3 : Top Slice of P1", piece.WindowTitle);
     }
 
     [Fact]
@@ -30,7 +30,7 @@ public partial class PieceViewModelTests
         piece.SlicerPosition = 10;
         piece.CutMesh();
 
-        Assert.Equal("MeshCutter - P2 : Bottom Slice of P1", piece.WindowTitle);
+        Assert.Equal("MeshCutter - cube 50mm - P2 : Bottom Slice of P1", piece.WindowTitle);
     }
 
     [Fact]
@@ -46,7 +46,7 @@ public partial class PieceViewModelTests
         var bottom = new PieceViewModel(bottomCall.Mesh, 80, 200, 150, 40, 60, 20, dialog, fake, bottomCall.CurrentPieceHistory, bottomCall.SharedHistory);
         var top = new PieceViewModel(topCall.Mesh, 80, 200, 150, 40, 60, 20, dialog, fake, topCall.CurrentPieceHistory, topCall.SharedHistory);
 
-        Assert.Equal("MeshCutter - P4 : Bottom Slice of P2", bottom.WindowTitle);
-        Assert.Equal("MeshCutter - P5 : Top Slice of P2", top.WindowTitle);
+        Assert.Equal("MeshCutter - cube 50mm - P4 : Bottom Slice of P2", bottom.WindowTitle);
+        Assert.Equal("MeshCutter - cube 50mm - P5 : Top Slice of P2", top.WindowTitle);
     }
 }

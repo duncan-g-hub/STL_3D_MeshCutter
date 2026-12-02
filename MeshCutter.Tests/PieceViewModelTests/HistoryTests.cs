@@ -39,7 +39,7 @@ public partial class PieceViewModelTests
 
         piece.ExportHistory();
 
-        Assert.Equal("New Export.CSV", dialog.ExportName);
+        Assert.Equal("History - cube 50mm - P2-Bottom Slice of P1.CSV", dialog.ExportName);
         Assert.Null(piece.ExportErrorMessage);
     }
 
