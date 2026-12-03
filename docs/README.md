@@ -4,8 +4,13 @@
 
 Application Windows (WPF, C# / .NET 10) qui charge un fichier STL et le découpe avec des plans alignés sur les axes, pour obtenir des pièces qui tiennent dans le volume d'impression d'une imprimante 3D.
 
-Le projet inclut : (courte liste à ecrire)
 Chaque coupe donne deux pièces aux sections fermées (donc imprimables), ouvertes chacune dans leur propre fenêtre, et l'historique de filiation des pièces peut être exporté en CSV.
+
+Le projet inclut :
+ 
+- une application WPF en MVVM (`MeshCutter.App`) ;
+- une bibliothèque de géométrie et de découpe, indépendante de l'interface (`MeshCutter.Core`) ;
+- plus de 330 tests automatisés (`MeshCutter.Tests`).
 
 > Projet personnel d'apprentissage : je viens du bureau des méthodes et je me forme au développement C#. Le code, les tests et les choix de conception sont documentés ci-dessous.
 
@@ -43,8 +48,14 @@ dotnet test
 ```
 
 ### Générer un exécutable autonome (.exe)
-
-(à gérer et ecrire)
+ 
+Pour obtenir un `.exe` qui se lance sans installer .NET (Windows 64 bits) :
+ 
+```bash
+dotnet publish MeshCutter.App -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
+```
+ 
+L'exécutable est créé dans le dossier `MeshCutter.App/bin/Release/net10.0-windows/win-x64/publish/`. Il suffit de le copier où l'on veut et de le lancer.
 
 
 ## Utilisation
@@ -84,7 +95,35 @@ Les tests couvrent la découpe (volumes, aires, sections fermées), les validati
 
 
 ## Structure du projet 
-(à ecrire)
+
+(à completer)
+ 
+```text
+STL_3D_MeshCutter/
+├── MeshCutter.slnx
+├── MeshCutter.Core/              Logique métier (sans WPF)
+│   ├── MeshLoader.cs             Chargement des fichiers STL
+│   ├── MeshSlicer.cs             Découpe par un plan et fermeture des sections
+│   ├── PlanarHoleFillerCopy.cs   Fermeture des sections (adaptée de geometry3Sharp)
+│   ├── SlicingPlan.cs            Plan de coupe affiché dans la vue 3D
+│   ├── History.cs                Historique de filiation des pièces
+│   ├── CutPlanner.cs             Nombre de pièces par axe (indicatif)
+│   └── ...                       Validations, volume d'impression, marges, paramètres
+├── MeshCutter.App/               Application WPF (MVVM)
+│   ├── ViewModels/               BaseViewModel, FileViewModel, PieceViewModel
+│   │   └── Interfaces/           IFileDialogService, IPieceWindowService
+│   ├── Services/                 Dialogues de fichiers et ouverture des fenêtres
+│   ├── Converter.cs              Conversion du maillage pour l'affichage
+│   ├── CsvHistoryFormatter.cs    Export CSV de l'historique
+│   ├── MainWindow.xaml           Fenêtre principale (aussi utilisée pour chaque pièce)
+│   └── ...                       Formatage des messages d'erreur
+├── MeshCutter.Tests/             Tests xUnit (Core et ViewModels)
+│   └── Fakes/                    Faux services pour les tests
+├── samples/                      Fichiers STL de référence pour les tests
+├── docs/images/                  Captures d'écran du README
+├── LICENSE
+└── README.md
+```
 
 
 ## Limites connues et suite
