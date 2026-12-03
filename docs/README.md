@@ -147,8 +147,7 @@ geometry3Sharp n'est plus maintenue par son auteur ; des forks existent.
 
 ## Licence
 
-*À compléter : voir le choix de licence du projet.*
-
+Ce projet est distribué sous licence MIT. Voir le fichier [LICENSE](LICENSE).
 
 ---
  
