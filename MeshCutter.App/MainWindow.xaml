@@ -8,7 +8,8 @@
         mc:Ignorable="d"
         Title="{Binding WindowTitle}" Height="600" Width="800" MinHeight="550" MinWidth="600"
         Language="fr-FR"
-        xmlns:vm="clr-namespace:MeshCutter.App.ViewModels">
+        xmlns:vm="clr-namespace:MeshCutter.App.ViewModels"
+        Icon="Assets/MeshCutter.ico">
         
 
         <Window.Resources>
