@@ -14,11 +14,13 @@ Le projet inclut :
 
 > Projet personnel d'apprentissage : je viens du bureau des méthodes et je me forme au développement C#. Le code, les tests et les choix de conception sont documentés ci-dessous.
 
+
 ## Captures d'écran
 
 ![Fenêtre principale avec le plan de coupe](docs/images/fenetre-principale.png)
 ![Pièces obtenues après une coupe](docs/images/pieces-decoupees.png)
 ![Export CSV de l'historique](docs/images/export-csv.png)
+
 
 ## Fonctionnalités
 
@@ -33,6 +35,7 @@ Le projet inclut :
 - **Une fenêtre par pièce** : chaque pièce découpée s'ouvre dans sa propre fenêtre, dont le titre donne le fichier d'origine, l'identifiant de la pièce et son parent (par exemple « MeshCutter - cube 50mm - P2 : Bottom Slice of P1 »). Une pièce peut être recoupée.
 - **Export STL** de chaque pièce, avec un nom de fichier proposé automatiquement.
 - **Historique de filiation** : export CSV de l'historique de toutes les pièces (identifiant, parent, nom, dimensions, triangles, volume).
+
 
 ## Installation et lancement
 
@@ -67,6 +70,7 @@ L'exécutable est créé dans le dossier `MeshCutter.App/bin/Release/net10.0-win
 5. Lancer la **découpe** : deux fenêtres s'ouvrent, une pour la pièce du dessous (« Bottom ») et une pour celle du dessus (« Top »).
 6. **Sauvegarder** une pièce en STL, la recouper, et/ou **exporter l'historique** en CSV.
 
+
 ## Architecture
 
 La solution contient trois projets :
@@ -85,6 +89,7 @@ Choix de conception :
 - **Culture invariante** pour le CSV : le fichier est identique quelle que soit la machine.
 - **Rendu en ombrage plat** : chaque triangle porte sa propre normale, pour des arêtes nettes.
 
+
 ## Tests
 
 ```bash
@@ -95,32 +100,50 @@ Les tests couvrent la découpe (volumes, aires, sections fermées), les validati
 
 
 ## Structure du projet 
-
-(à completer)
  
 ```text
 STL_3D_MeshCutter/
 ├── MeshCutter.slnx
-├── MeshCutter.Core/              Logique métier (sans WPF)
-│   ├── MeshLoader.cs             Chargement des fichiers STL
-│   ├── MeshSlicer.cs             Découpe par un plan et fermeture des sections
-│   ├── PlanarHoleFillerCopy.cs   Fermeture des sections (adaptée de geometry3Sharp)
-│   ├── SlicingPlan.cs            Plan de coupe affiché dans la vue 3D
-│   ├── History.cs                Historique de filiation des pièces
-│   ├── CutPlanner.cs             Nombre de pièces par axe (indicatif)
-│   └── ...                       Validations, volume d'impression, marges, paramètres
-├── MeshCutter.App/               Application WPF (MVVM)
-│   ├── ViewModels/               BaseViewModel, FileViewModel, PieceViewModel
-│   │   └── Interfaces/           IFileDialogService, IPieceWindowService
-│   ├── Services/                 Dialogues de fichiers et ouverture des fenêtres
-│   ├── Converter.cs              Conversion du maillage pour l'affichage
-│   ├── CsvHistoryFormatter.cs    Export CSV de l'historique
-│   ├── MainWindow.xaml           Fenêtre principale (aussi utilisée pour chaque pièce)
-│   └── ...                       Formatage des messages d'erreur
-├── MeshCutter.Tests/             Tests xUnit (Core et ViewModels)
-│   └── Fakes/                    Faux services pour les tests
-├── samples/                      Fichiers STL de référence pour les tests
-├── docs/images/                  Captures d'écran du README
+├── MeshCutter.Core/                 Logique métier (sans WPF)
+│   ├── AngleValidator.cs            Validation de l'angle de rotation
+│   ├── Axis.cs                      Axes X, Y, Z
+│   ├── CutPlanner.cs                Nombre de pièces par axe (indicatif)
+│   ├── Margins.cs                   Marges de l'imprimante
+│   ├── MeshInfo.cs                  Dimensions, triangles, volume d'un maillage
+│   ├── MeshLoader.cs                Chargement des fichiers STL
+│   ├── MeshSlicer.cs                Découpe par un plan et fermeture des sections
+│   ├── MoveMesh.cs                  Centrage et rotation du maillage
+│   ├── PieceHistory.cs              Historique de filiation des pièces
+│   ├── PlanarHoleFillerCopy.cs      Fermeture des sections (adaptée de geometry3Sharp)
+│   ├── PrintVolume.cs               Volume d'impression
+│   ├── Settings.cs                  Paramètres (épaisseur minimale, marge du plan)
+│   ├── SlicerValidator.cs           Contrôles avant découpe
+│   ├── SliceSide.cs                 Côté d'une coupe (Bottom / Top)
+│   ├── SlicingPlan.cs               Plan de coupe affiché dans la vue 3D
+│   ├── SpaceValidator.cs            Validation des réglages d'imprimante
+│   └── UtilVolumeBox.cs
+├── MeshCutter.App/                  Application WPF (MVVM)
+│   ├── assets/                      Logo et icône (MeshCutter.ico)
+│   ├── Services/                    Dialogues de fichiers, ouverture des fenêtres
+│   ├── ViewModels/                  BaseViewModel, FileViewModel, PieceViewModel
+│   │   └── Interfaces/              IFileDialogService, IPieceWindowService
+│   ├── App.xaml / App.xaml.cs       Démarrage de l'application
+│   ├── MainWindow.xaml / .xaml.cs   Fenêtre principale (aussi utilisée pour chaque pièce)
+│   ├── Converter.cs                 Conversion du maillage pour l'affichage (ombrage plat)
+│   ├── CsvHistoryFormatter.cs       Export CSV de l'historique
+│   ├── AngleErrorFormatter.cs       Messages d'erreur (angle)
+│   ├── AxisFormatter.cs             Libellés des axes
+│   ├── SlicerErrorFormatter.cs      Messages d'erreur (découpe)
+│   └── SpaceErrorFormatter.cs       Messages d'erreur (imprimante)
+├── MeshCutter.Tests/                Tests xUnit
+│   ├── Fakes/                       Faux services (dialogues, fenêtres)
+│   ├── FileViewModelTests/          Découpe, historique, placement, rotation, plan de coupe, titre
+│   ├── PieceViewModelTests/         Sauvegarde STL, historique, plan de coupe, titre
+│   ├── FormatterTests/              Messages d'erreur, libellés des axes, CSV
+│   └── ...                          Tests du Core (découpe, validations, historique, plan de coupe,
+│                                    volume, déplacement du maillage) et du Converter
+├── samples/                         Fichiers STL de référence (cube 50 mm, pièce en L, cas particuliers)
+├── docs/images/                     Captures d'écran du README
 ├── LICENSE
 └── README.md
 ```
@@ -131,6 +154,7 @@ STL_3D_MeshCutter/
 - Pas de réparation d'un maillage ouvert (le fichier est refusé).
 - La découpe est exécutée sur le thread de l'interface : elle peut figer la fenêtre sur de gros modèles. Passage en asynchrone avec progression et annulation prévu.
 - Prévu aussi : poignée 3D pour placer le plan, connecteurs entre pièces, choix ASCII/binaire à la sauvegarde, vue arborescente de l'historique.
+
 
 ## Dépendances et crédits
 
@@ -145,11 +169,11 @@ La classe `PlanarHoleFillerCopy` est adaptée de `PlanarHoleFiller` de geometry3
 
 geometry3Sharp n'est plus maintenue par son auteur ; des forks existent.
 
+
 ## Licence
 
 Ce projet est distribué sous licence MIT. Voir le fichier [LICENSE](LICENSE).
 
----
  
 ## Contact
  
