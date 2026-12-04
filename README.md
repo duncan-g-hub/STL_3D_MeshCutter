@@ -15,13 +15,6 @@ Le projet inclut :
 > Projet personnel d'apprentissage : je viens du bureau des méthodes et je me forme au développement C#. Le code, les tests et les choix de conception sont documentés ci-dessous.
 
 
-## Captures d'écran
-
-![Fenêtre principale avec le plan de coupe](docs/images/fenetre-principale.png)
-![Pièces obtenues après une coupe](docs/images/pieces-decoupees.png)
-![Export CSV de l'historique](docs/images/export-csv.png)
-
-
 ## Fonctionnalités
 
 - **Import STL** (ASCII ou binaire).
@@ -35,6 +28,13 @@ Le projet inclut :
 - **Une fenêtre par pièce** : chaque pièce découpée s'ouvre dans sa propre fenêtre, dont le titre donne le fichier d'origine, l'identifiant de la pièce et son parent (par exemple « MeshCutter - cube 50mm - P2 : Bottom Slice of P1 »). Une pièce peut être recoupée.
 - **Export STL** de chaque pièce, avec un nom de fichier proposé automatiquement.
 - **Historique de filiation** : export CSV de l'historique de toutes les pièces (identifiant, parent, nom, dimensions, triangles, volume).
+
+
+## Captures d'écran
+
+![Fenêtre principale avec le plan de coupe](docs/images/fenetre-principale.png)
+![Pièces obtenues après une coupe](docs/images/pieces-decoupees.png)
+![Export CSV de l'historique](docs/images/export-csv.png)
 
 
 ## Installation et lancement
